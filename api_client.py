@@ -32,3 +32,14 @@ class CourierAPIClient:
         response = requests.delete(url, headers=headers)
         response.raise_for_status()
         return response.json()
+
+    def update_courier(self, courier_id: int, data: dict) -> dict:
+        url = f"{self.base_url}/couriers/{courier_id}"
+        headers = {
+            **self._get_auth_header(),
+            "Content-Type": "application/json"
+        }
+        response = requests.patch(url, json=data, headers=headers)
+        response.raise_for_status()
+        return response.json()
+    
